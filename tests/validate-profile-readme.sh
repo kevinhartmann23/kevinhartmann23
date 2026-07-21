@@ -12,6 +12,11 @@ assert_contains() {
 }
 
 main() {
+  if [ ! -f assets/profile-terminal-hero.svg ]; then
+    echo "Missing generated hero asset: assets/profile-terminal-hero.svg"
+    exit 1
+  fi
+
   assert_contains '$ ./init-kevin'
   assert_contains 'Kevin Hartmann'
   assert_contains 'Longmont, Colorado'
