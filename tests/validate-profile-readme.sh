@@ -11,11 +11,15 @@ assert_contains() {
   fi
 }
 
-assert_contains '$ ./init-kevin'
-assert_contains 'Kevin Hartmann'
-assert_contains 'Longmont, Colorado'
-assert_contains '$ whoami'
-assert_contains '$ cat profile.txt'
-assert_contains 'full-stack product builder'
+main() {
+  assert_contains '$ ./init-kevin'
+  assert_contains 'Kevin Hartmann'
+  assert_contains 'Longmont, Colorado'
+  assert_contains '$ whoami'
+  assert_contains '$ cat profile.txt'
+  assert_contains 'full-stack product builder'
 
-printf 'README terminal intro checks passed.\n'
+  printf 'README terminal intro checks passed.\n'
+}
+
+main "$@"
