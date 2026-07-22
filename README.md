@@ -1,75 +1,40 @@
-```text
-┌─[ kevin@github ]──────────────────────────────┐
-│ retro terminal profile // full-stack builder │
-└───────────────────────────────────────────────┘
-```
+<p align="center"><img src="assets/profile-terminal-hero.svg" alt="Kevin Hartmann terminal hero" width="960" /></p>
 
-```console
-$ ./init-kevin
-Kevin Hartmann
-Senior Software Engineer
-Longmont, Colorado
-building full-stack products around complex workflows, messy integrations, and production systems
-```
+<h1 align="center">Kevin Hartmann</h1>
 
-```console
-$ whoami
-I'm a full-stack product builder who likes turning hard backend realities into
-product experiences people can actually use. I work comfortably from frontend
-UX through backend services, data workflows, and production debugging, with a
-product-minded bias toward shipping clear, durable software.
-```
+<p align="center"><strong>Senior Full-Stack Engineer</strong></p>
 
-```console
-$ cat profile.txt
-I build software end to end: product-facing interfaces, backend services, and
-the operational layer that keeps them reliable once they are live. I do my
-best work where the product is useful only if the underlying workflow is
-thoughtful, observable, and resilient.
-```
+<p align="center">Leadership-minded builder of product software, complex workflows, and production systems.</p>
 
-```console
-$ ls strengths/
-product-thinking.ts
-  build features with the operational path in mind, not just the happy-path UI
-async-workflows.ts
-  design long-running jobs so users understand progress, state, and next actions
-data-integrations.ts
-  turn messy external systems into product behavior that feels deliberate
-observability.ts
-  make production issues easier to see before they turn into user confusion
-ownership.ts
-  stay close to the problem from design through production support
-mentorship.ts
-  help teams ship with clearer thinking, steadier debugging, and better feedback
-```
+> I build product-facing software across frontend experience, backend services, data workflows, and production operations. My best work sits where user clarity depends on disciplined systems design behind the scenes.
 
-```yaml
-$ cat stack.yml
-frontend:
-  - TypeScript
-  - React
-  - Tailwind CSS
-  - Material UI
-backend_and_apis:
-  - Node.js
-  - Express
-  - GraphQL
-  - REST
-  - gRPC
-data_and_workflows:
-  - PostgreSQL
-  - MongoDB
-  - NATS JetStream
-  - Temporal
-observability_and_infra:
-  - OpenTelemetry
-  - Datadog
-  - Grafana
-  - Prometheus
-  - Docker
-  - GitHub Actions
-  - AWS
-  - GCP
-  - Azure
-```
+## What I Bring
+
+- Technical leadership with end-to-end ownership
+- Product-minded full-stack delivery
+- Complex workflow and integration design
+- Calm execution in production
+
+## Selected Capabilities
+
+<table>
+  <tr>
+    <td valign="top"><strong>Frontend</strong><br/>TypeScript · React · Tailwind CSS · Material UI</td>
+    <td valign="top"><strong>Backend</strong><br/>Node.js · Express · GraphQL · REST · gRPC</td>
+    <td valign="top"><strong>Workflows</strong><br/>PostgreSQL · MongoDB · NATS JetStream · Temporal</td>
+    <td valign="top"><strong>Observability</strong><br/>OpenTelemetry · Datadog · Grafana · Docker · AWS</td>
+  </tr>
+</table>
+
+## Career Story
+
+Before software engineering, Kevin led high-pressure hospitality operations. That background still shows up in engineering leadership: clear communication, composure under load, and ownership through messy production realities.
+
+## Connect
+
+- Email: kevinhartmann23@gmail.com
+- LinkedIn: https://linkedin.com/in/kevin-hartmann
+- GitHub: https://github.com/kevinhartmann23
+- Location: Longmont, Colorado
+
+Open to senior full-stack roles with leadership scope, especially where complex systems still need a usable front door.

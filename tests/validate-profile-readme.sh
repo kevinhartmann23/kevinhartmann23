@@ -1,40 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-README="README.md"
+README_FILE="README.md"
+SVG_FILE="assets/profile-terminal-hero.svg"
 
-assert_contains() {
-  local needle="$1"
-  if ! grep -Fq "$needle" "$README"; then
-    printf 'Missing required text: %s\n' "$needle" >&2
-    exit 1
-  fi
+test -f "$README_FILE" || { echo "Missing README.md"; exit 1; }
+test -f "$SVG_FILE" || { echo "Missing generated hero asset: $SVG_FILE"; exit 1; }
+
+grep -q 'assets/profile-terminal-hero.svg' "$README_FILE" || {
+  echo "README is missing hero asset reference"
+  exit 1
 }
 
-main() {
-  if [ ! -f assets/profile-terminal-hero.svg ]; then
-    echo "Missing generated hero asset: assets/profile-terminal-hero.svg"
-    exit 1
-  fi
-
-  assert_contains '$ ./init-kevin'
-  assert_contains 'Kevin Hartmann'
-  assert_contains 'Longmont, Colorado'
-  assert_contains '$ whoami'
-  assert_contains '$ cat profile.txt'
-  assert_contains 'full-stack product builder'
-  assert_contains '$ ls strengths/'
-  assert_contains 'product-thinking.ts'
-  assert_contains 'async-workflows.ts'
-  assert_contains 'data-integrations.ts'
-  assert_contains 'observability.ts'
-  assert_contains '$ cat stack.yml'
-  assert_contains 'frontend:'
-  assert_contains 'backend_and_apis:'
-  assert_contains 'data_and_workflows:'
-  assert_contains 'observability_and_infra:'
-
-  printf 'README terminal intro and stack checks passed.\n'
+grep -q 'Senior Full-Stack Engineer' "$README_FILE" || {
+  echo "README is missing title copy"
+  exit 1
 }
 
-main "$@"
+grep -q 'Leadership-minded builder of product software' "$README_FILE" || {
+  echo "README is missing positioning copy"
+  exit 1
+}
+
+grep -q 'Technical leadership with end-to-end ownership' "$README_FILE" || {
+  echo "README is missing strengths section"
+  exit 1
+}
