@@ -17,10 +17,20 @@ type PromptStep = {
   loadingDurationMs: number;
 };
 
+type TimedPromptStep = PromptStep & {
+  startMs: number;
+  typingEndMs: number;
+  loadingEndMs: number;
+  outputEndMs: number;
+};
+
 const COMMAND_LINE_HEIGHT = 22;
+const COMMAND_CLIP_HEIGHT = 28;
 const OUTPUT_LINE_HEIGHT = 19;
 const STEP_GAP = 6;
 const TEXT_START_Y = 88;
+const OUTPUT_REVEAL_DURATION_MS = 250;
+const INTER_PROMPT_DELAY_MS = 250;
 
 function wrapText(value: string, maxChars: number): string[] {
   const words = value.split(/\s+/).filter(Boolean);
@@ -128,15 +138,42 @@ function buildPromptSteps(content: ProfileContent): PromptStep[] {
   ];
 }
 
+function buildTimeline(steps: PromptStep[]): TimedPromptStep[] {
+  let cursorMs = 0;
+
+  return steps.map((step) => {
+    const startMs = cursorMs;
+    const typingEndMs = startMs + step.typingDurationMs;
+    const loadingEndMs = typingEndMs + step.loadingDurationMs;
+    const outputEndMs = loadingEndMs + OUTPUT_REVEAL_DURATION_MS;
+
+    cursorMs = outputEndMs + INTER_PROMPT_DELAY_MS;
+
+    return {
+      ...step,
+      startMs,
+      typingEndMs,
+      loadingEndMs,
+      outputEndMs
+    };
+  });
+}
+
 export function renderTerminalHeroSvg(content: ProfileContent): string {
-  const promptSteps = buildPromptSteps(content);
+  const promptSteps = buildTimeline(buildPromptSteps(content));
 
   let currentY = TEXT_START_Y;
   const textParts: string[] = [];
+  const commandClipParts: string[] = [];
 
-  for (const step of promptSteps) {
+  for (const [index, step] of promptSteps.entries()) {
+    const commandClipId = `command-clip-${index}`;
+
+    commandClipParts.push(
+      `<clipPath id="${commandClipId}"><rect x="56" y="${currentY - COMMAND_LINE_HEIGHT}" width="0" height="${COMMAND_CLIP_HEIGHT}"><animate attributeName="width" from="0" to="840" begin="${step.startMs}ms" dur="${step.typingDurationMs}ms" fill="freeze"/></rect></clipPath>`
+    );
     textParts.push(
-      `<text x="56" y="${currentY}" fill="${step.promptColor}" font-size="17" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">$ ${escapeXml(step.command)}</text>`
+      `<text x="56" y="${currentY}" fill="${step.promptColor}" font-size="17" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" clip-path="url(#${commandClipId})">$ ${escapeXml(step.command)}</text>`
     );
     currentY += COMMAND_LINE_HEIGHT;
 
@@ -169,6 +206,7 @@ export function renderTerminalHeroSvg(content: ProfileContent): string {
     <filter id="shadow" x="0" y="0" width="960" height="360">
       <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#020617" flood-opacity="0.35"/>
     </filter>
+    ${commandClipParts.join("")}
   </defs>
   <rect x="24" y="24" width="912" height="312" rx="22" fill="url(#bg)" filter="url(#shadow)"/>
   <rect x="24" y="24" width="912" height="40" rx="22" fill="#0f172a"/>

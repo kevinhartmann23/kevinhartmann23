@@ -17,6 +17,11 @@ grep -q 'whoami --name --title --company' "$SVG_FILE" || {
   exit 1
 }
 
+grep -q '<animate' "$SVG_FILE" || {
+  echo "Generated hero is missing SVG animation"
+  exit 1
+}
+
 grep -q 'Senior Full-Stack Engineer' "$README_FILE" || {
   echo "README is missing title copy"
   exit 1
