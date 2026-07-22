@@ -8,12 +8,39 @@ const escapeXml = (value: string): string =>
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&apos;");
 
+type PromptStep = {
+  command: string;
+  outputLines: string[];
+  promptColor: string;
+  outputColor: string;
+  typingDurationMs: number;
+  loadingDurationMs: number;
+};
+
+const COMMAND_LINE_HEIGHT = 22;
+const OUTPUT_LINE_HEIGHT = 19;
+const STEP_GAP = 6;
+const TEXT_START_Y = 88;
+
 function wrapText(value: string, maxChars: number): string[] {
   const words = value.split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let current = "";
 
   for (const word of words) {
+    if (word.length > maxChars) {
+      if (current) {
+        lines.push(current);
+        current = "";
+      }
+
+      for (let start = 0; start < word.length; start += maxChars) {
+        lines.push(word.slice(start, start + maxChars));
+      }
+
+      continue;
+    }
+
     const candidate = current ? `${current} ${word}` : word;
 
     if (candidate.length <= maxChars) {
@@ -35,37 +62,96 @@ function wrapText(value: string, maxChars: number): string[] {
   return lines;
 }
 
-export function renderTerminalHeroSvg(content: ProfileContent): string {
-  const segments = [
-    { lines: ["$ ./whois kevin-hartmann"], fill: "#5eead4", fontSize: 22, lineHeight: 30 },
-    { lines: [content.name], fill: "#f8fafc", fontSize: 22, lineHeight: 30 },
-    { lines: [content.title], fill: "#f8fafc", fontSize: 28, lineHeight: 34 },
+function ellipsizeLine(value: string): string {
+  if (value.length <= 1) {
+    return "…";
+  }
+
+  return `${value.slice(0, Math.max(1, value.length - 1))}…`;
+}
+
+function fitLinesToCount(lines: string[], maxLines: number): string[] {
+  if (maxLines <= 0) {
+    return [];
+  }
+
+  if (lines.length <= maxLines) {
+    return lines;
+  }
+
+  const visible = lines.slice(0, maxLines);
+  const lastIndex = visible.length - 1;
+  const lastLine = visible[lastIndex] ?? "";
+
+  visible[lastIndex] = ellipsizeLine(lastLine);
+
+  return visible;
+}
+
+function buildPromptSteps(content: ProfileContent): PromptStep[] {
+  return [
     {
-      lines: wrapText(content.positioning, 58),
-      fill: "#cbd5e1",
-      fontSize: 18,
-      lineHeight: 24
+      command: "whoami --name --title --company",
+      outputLines: [
+        content.name,
+        content.title,
+        "Leadership-minded builder of product software"
+      ],
+      promptColor: "#5eead4",
+      outputColor: "#f8fafc",
+      typingDurationMs: 900,
+      loadingDurationMs: 500
     },
     {
-      lines: wrapText(`status: ${content.status}`, 58),
-      fill: "#86efac",
-      fontSize: 18,
-      lineHeight: 24
+      command: "techstack --languages --platforms",
+      outputLines: [
+        "TypeScript · React · Node.js",
+        "GraphQL · PostgreSQL · Temporal",
+        "OpenTelemetry · Datadog · AWS"
+      ],
+      promptColor: "#5eead4",
+      outputColor: "#cbd5e1",
+      typingDurationMs: 950,
+      loadingDurationMs: 500
+    },
+    {
+      command: "status --focus --location",
+      outputLines: [
+        "Open to senior full-stack roles with leadership scope",
+        content.location
+      ],
+      promptColor: "#5eead4",
+      outputColor: "#86efac",
+      typingDurationMs: 850,
+      loadingDurationMs: 450
     }
   ];
+}
 
-  let currentY = 88;
+export function renderTerminalHeroSvg(content: ProfileContent): string {
+  const promptSteps = buildPromptSteps(content);
+
+  let currentY = TEXT_START_Y;
   const textParts: string[] = [];
 
-  for (const segment of segments) {
-    for (const line of segment.lines) {
-      textParts.push(
-        `<text x="56" y="${currentY}" fill="${segment.fill}" font-size="${segment.fontSize}" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">${escapeXml(line)}</text>`
-      );
-      currentY += segment.lineHeight;
+  for (const step of promptSteps) {
+    textParts.push(
+      `<text x="56" y="${currentY}" fill="${step.promptColor}" font-size="17" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">$ ${escapeXml(step.command)}</text>`
+    );
+    currentY += COMMAND_LINE_HEIGHT;
+
+    for (const outputLine of step.outputLines) {
+      const wrappedLines = fitLinesToCount(wrapText(outputLine, 58), 1);
+
+      for (const line of wrappedLines) {
+        textParts.push(
+          `<text x="56" y="${currentY}" fill="${step.outputColor}" font-size="15" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">${escapeXml(line)}</text>`
+        );
+        currentY += OUTPUT_LINE_HEIGHT;
+      }
     }
 
-    currentY += 6;
+    currentY += STEP_GAP;
   }
 
   const cursorHeight = 16;
@@ -91,8 +177,6 @@ export function renderTerminalHeroSvg(content: ProfileContent): string {
   <circle cx="92" cy="44" r="6" fill="#34d399"/>
   <text x="128" y="49" fill="#64748b" font-size="15" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">kevin@github-profile: ~</text>
   ${textParts.join("")}
-  <rect x="56" y="${cursorY}" width="12" height="${cursorHeight}" fill="#5eead4">
-    <animate attributeName="opacity" values="1;1;0;0;1" dur="1.2s" repeatCount="indefinite"/>
-  </rect>
+  <rect x="56" y="${cursorY}" width="12" height="${cursorHeight}" fill="#5eead4"/>
 </svg>`;
 }

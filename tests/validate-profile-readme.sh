@@ -12,6 +12,11 @@ grep -q 'assets/profile-terminal-hero.svg' "$README_FILE" || {
   exit 1
 }
 
+grep -q 'whoami --name --title --company' "$SVG_FILE" || {
+  echo "Generated hero is missing whoami prompt"
+  exit 1
+}
+
 grep -q 'Senior Full-Stack Engineer' "$README_FILE" || {
   echo "README is missing title copy"
   exit 1
