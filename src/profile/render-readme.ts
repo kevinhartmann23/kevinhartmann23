@@ -1,7 +1,5 @@
 import type { ProfileContent } from "./content.js";
 
-const renderList = (items: string[]): string => items.map((item) => `- ${item}`).join("\n");
-
 const renderStackTable = (groups: ProfileContent["stackGroups"]): string =>
   [
     "<table>",
@@ -10,6 +8,20 @@ const renderStackTable = (groups: ProfileContent["stackGroups"]): string =>
       (group) =>
         `    <td valign="top"><strong>${group.label}</strong><br/>${group.items.join(" · ")}</td>`
     ),
+    "  </tr>",
+    "</table>"
+  ].join("\n");
+
+const renderSignalTable = (strengths: string[]): string =>
+  [
+    "<table>",
+    "  <tr>",
+    `    <td valign="top"><strong>Leadership + Ownership</strong><br/>${strengths
+      .slice(0, 2)
+      .join("<br/>")}</td>`,
+    `    <td valign="top"><strong>Systems + Delivery</strong><br/>${strengths
+      .slice(2)
+      .join("<br/>")}</td>`,
     "  </tr>",
     "</table>"
   ].join("\n");
@@ -26,9 +38,9 @@ export function renderReadme(content: ProfileContent): string {
     "",
     `> ${content.intro}`,
     "",
-    "## What I Bring",
+    "## $ leadership --summary",
     "",
-    renderList(content.strengths),
+    renderSignalTable(content.strengths),
     "",
     "## Selected Capabilities",
     "",

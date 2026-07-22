@@ -8,12 +8,14 @@
 
 > I build product-facing software across frontend experience, backend services, data workflows, and production operations. My best work sits where user clarity depends on disciplined systems design behind the scenes.
 
-## What I Bring
+## $ leadership --summary
 
-- Technical leadership with end-to-end ownership
-- Product-minded full-stack delivery
-- Complex workflow and integration design
-- Calm execution in production
+<table>
+  <tr>
+    <td valign="top"><strong>Leadership + Ownership</strong><br/>Technical leadership with end-to-end ownership<br/>Product-minded full-stack delivery</td>
+    <td valign="top"><strong>Systems + Delivery</strong><br/>Complex workflow and integration design<br/>Calm execution in production</td>
+  </tr>
+</table>
 
 ## Selected Capabilities
 

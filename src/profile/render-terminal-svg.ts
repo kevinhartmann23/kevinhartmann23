@@ -39,7 +39,7 @@ export function renderTerminalHeroSvg(content: ProfileContent): string {
   const segments = [
     { lines: ["$ ./whois kevin-hartmann"], fill: "#5eead4", fontSize: 22, lineHeight: 30 },
     { lines: [content.name], fill: "#f8fafc", fontSize: 22, lineHeight: 30 },
-    { lines: [content.title], fill: "#f8fafc", fontSize: 22, lineHeight: 30 },
+    { lines: [content.title], fill: "#f8fafc", fontSize: 28, lineHeight: 34 },
     {
       lines: wrapText(content.positioning, 58),
       fill: "#cbd5e1",
@@ -89,7 +89,7 @@ export function renderTerminalHeroSvg(content: ProfileContent): string {
   <circle cx="52" cy="44" r="6" fill="#fb7185"/>
   <circle cx="72" cy="44" r="6" fill="#fbbf24"/>
   <circle cx="92" cy="44" r="6" fill="#34d399"/>
-  <text x="128" y="49" fill="#94a3b8" font-size="15" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">kevin@github-profile: ~</text>
+  <text x="128" y="49" fill="#64748b" font-size="15" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">kevin@github-profile: ~</text>
   ${textParts.join("")}
   <rect x="56" y="${cursorY}" width="12" height="${cursorHeight}" fill="#5eead4">
     <animate attributeName="opacity" values="1;1;0;0;1" dur="1.2s" repeatCount="indefinite"/>

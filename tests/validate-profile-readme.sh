@@ -26,3 +26,8 @@ grep -q 'Technical leadership with end-to-end ownership' "$README_FILE" || {
   echo "README is missing strengths section"
   exit 1
 }
+
+grep -q 'Open to senior full-stack roles with leadership scope' "$README_FILE" || {
+  echo "README is missing hiring CTA"
+  exit 1
+}
