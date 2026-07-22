@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "generate:profile": "node --import tsx scripts/generate-profile.ts",
-    "check:profile": "npm run generate:profile && bash tests/validate-profile-readme.sh"
+    "typecheck": "tsc --noEmit",
+    "check:profile": "npm run typecheck && npm run generate:profile && bash tests/validate-profile-readme.sh && git diff --exit-code -- README.md assets/profile-terminal-hero.svg"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
