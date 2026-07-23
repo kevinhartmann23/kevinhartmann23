@@ -12,7 +12,7 @@ grep -q 'assets/profile-terminal-hero.svg' "$README_FILE" || {
   exit 1
 }
 
-grep -q 'whoami --name --title --company' "$SVG_FILE" || {
+grep -q 'whoami --name --title --focus' "$SVG_FILE" || {
   echo "Generated hero is missing whoami prompt"
   exit 1
 }
@@ -27,13 +27,13 @@ grep -q 'loading-ellipsis' "$SVG_FILE" || {
   exit 1
 }
 
-grep -q 'status --focus --location' "$SVG_FILE" || {
+grep -q 'status --hiring --location' "$SVG_FILE" || {
   echo "Generated hero is missing final status prompt"
   exit 1
 }
 
-grep -q 'techstack --languages --platforms' "$SVG_FILE" || {
-  echo "Generated hero is missing techstack prompt"
+grep -q 'stack --ship --scale' "$SVG_FILE" || {
+  echo "Generated hero is missing stack prompt"
   exit 1
 }
 

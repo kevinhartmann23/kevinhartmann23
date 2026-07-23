@@ -35,7 +35,7 @@ type PromptRenderParts = {
 const COMMAND_LINE_HEIGHT = 22;
 const COMMAND_CLIP_HEIGHT = 28;
 const OUTPUT_LINE_HEIGHT = 19;
-const STEP_GAP = 6;
+const STEP_GAP = 8;
 const TEXT_START_Y = 88;
 const TEXT_START_X = 56;
 const COMMAND_FONT_SIZE = 17;
@@ -46,10 +46,10 @@ const LOADING_DOT_RADIUS = 2.5;
 const LOADING_DOT_GAP = 12;
 const LOADING_DOT_OFFSET_X = 12;
 const LOADING_DOT_OFFSET_Y = -7;
-const LOADING_DOT_PULSE_DURATION_MS = 600;
-const LOADING_DOT_STAGGER_MS = 150;
-const OUTPUT_REVEAL_DURATION_MS = 250;
-const INTER_PROMPT_DELAY_MS = 250;
+const LOADING_DOT_PULSE_DURATION_MS = 520;
+const LOADING_DOT_STAGGER_MS = 130;
+const OUTPUT_REVEAL_DURATION_MS = 220;
+const INTER_PROMPT_DELAY_MS = 180;
 const TERMINAL_FONT_FAMILY =
   "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace";
 
@@ -165,19 +165,19 @@ function renderFinalCursor(finalY: number, beginMs: number): string {
 function buildPromptSteps(content: ProfileContent): PromptStep[] {
   return [
     {
-      command: "whoami --name --title --company",
+      command: "whoami --name --title --focus",
       outputLines: [
         content.name,
         content.title,
-        "Leadership-minded builder of product software"
+        "Full-stack product delivery + technical leadership"
       ],
       promptColor: "#5eead4",
       outputColor: "#f8fafc",
-      typingDurationMs: 900,
-      loadingDurationMs: 500
+      typingDurationMs: 760,
+      loadingDurationMs: 360
     },
     {
-      command: "techstack --languages --platforms",
+      command: "stack --ship --scale",
       outputLines: [
         "TypeScript · React · Node.js",
         "GraphQL · PostgreSQL · Temporal",
@@ -185,19 +185,19 @@ function buildPromptSteps(content: ProfileContent): PromptStep[] {
       ],
       promptColor: "#5eead4",
       outputColor: "#cbd5e1",
-      typingDurationMs: 950,
-      loadingDurationMs: 500
+      typingDurationMs: 720,
+      loadingDurationMs: 380
     },
     {
-      command: "status --focus --location",
+      command: "status --hiring --location",
       outputLines: [
         "Open to senior full-stack roles with leadership scope",
         content.location
       ],
       promptColor: "#5eead4",
       outputColor: "#86efac",
-      typingDurationMs: 850,
-      loadingDurationMs: 450
+      typingDurationMs: 700,
+      loadingDurationMs: 320
     }
   ];
 }
