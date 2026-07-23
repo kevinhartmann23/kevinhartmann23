@@ -22,6 +22,21 @@ grep -q '<animate' "$SVG_FILE" || {
   exit 1
 }
 
+grep -q 'loading-ellipsis' "$SVG_FILE" || {
+  echo "Generated hero is missing loading ellipsis markup"
+  exit 1
+}
+
+grep -q 'status --focus --location' "$SVG_FILE" || {
+  echo "Generated hero is missing final status prompt"
+  exit 1
+}
+
+grep -q 'techstack --languages --platforms' "$SVG_FILE" || {
+  echo "Generated hero is missing techstack prompt"
+  exit 1
+}
+
 grep -q 'Senior Full-Stack Engineer' "$README_FILE" || {
   echo "README is missing title copy"
   exit 1
