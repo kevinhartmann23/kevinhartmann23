@@ -1,0 +1,16 @@
+{
+  "name": "kevinhartmann23-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:profile": "node --import tsx scripts/generate-profile.ts",
+    "typecheck": "tsc --noEmit",
+    "verify:profile": "npm run typecheck && npm run generate:profile && bash tests/validate-profile-readme.sh && git diff --exit-code -- README.md assets/profile-terminal-hero.svg",
+    "check:profile": "npm run verify:profile"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.3",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.0"
+  }
+}
