@@ -264,7 +264,7 @@ export function renderCapabilitiesPanelSvg(content: ProfileContent, theme: Profi
       .slice(0, 2)
       .map(
         (line, lineIndex) =>
-          `<text x="${x + 18}" y="${y + 34 + lineIndex * 22}" fill="${tokens.titleText}" font-size="21" font-weight="800" font-family="${BODY_FONT}">${escapeXml(line)}</text>`
+          `<text x="${x + 18}" y="${y + 34 + lineIndex * 20}" fill="${tokens.bodyText}" font-size="18" font-weight="700" font-family="${BODY_FONT}">${escapeXml(line)}</text>`
       )
       .join("");
     const bodyText = lines

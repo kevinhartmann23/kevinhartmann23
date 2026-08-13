@@ -253,7 +253,7 @@ export const profileContent: ProfileContent = {
   ],
   stackGroups: stackData,
   story:
-    "Before software engineering, Kevin led high-pressure hospitality operations. That background still shows up in engineering leadership: clear communication, composure under load, and ownership through messy production realities.",
+    "Before software engineering, I led high-pressure hospitality operations. That background still shows up in my engineering leadership: clear communication, composure under load, and ownership through messy production realities.",
   intro:
     "I build product-facing software across frontend experience, backend services, data workflows, and production operations. My best work sits where user clarity depends on disciplined systems design behind the scenes.",
   hiringCta: currentStatus ? null : desiredStatus
