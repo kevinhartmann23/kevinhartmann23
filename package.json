@@ -5,7 +5,7 @@
   "scripts": {
     "generate:profile": "node --import tsx scripts/generate-profile.ts",
     "typecheck": "tsc --noEmit",
-    "verify:profile": "npm run typecheck && npm run generate:profile && bash tests/validate-profile-readme.sh && git diff --exit-code -- README.md assets/profile-terminal-hero.svg",
+    "verify:profile": "npm run typecheck && npm run generate:profile && bash tests/validate-profile-readme.sh && git diff --exit-code -- README.md assets/profile-terminal-hero.svg assets/profile-title-card-light.svg assets/profile-title-card-dark.svg assets/profile-summary-panel-light.svg assets/profile-summary-panel-dark.svg assets/profile-capabilities-panel-light.svg assets/profile-capabilities-panel-dark.svg assets/profile-story-panel-light.svg assets/profile-story-panel-dark.svg assets/contact-email-icon-light.svg assets/contact-email-icon-dark.svg assets/contact-linkedin-icon-light.svg assets/contact-linkedin-icon-dark.svg assets/contact-location-icon-light.svg assets/contact-location-icon-dark.svg",
     "check:profile": "npm run verify:profile"
   },
   "devDependencies": {
