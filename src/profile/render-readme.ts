@@ -10,7 +10,7 @@ const renderThemePicture = (basePath: string, alt: string, width: number): strin
   ].join("\n");
 
 const renderConnectLinks = (): string =>
-  `<p align="center"><a href="mailto:kevinhartmann23@gmail.com">${renderThemePicture("assets/contact-email-icon.svg", "Email", 92)}</a> <a href="https://linkedin.com/in/kevin-hartmann">${renderThemePicture("assets/contact-linkedin-icon.svg", "LinkedIn", 92)}</a> <a href="https://maps.google.com/?q=Longmont,+CO">${renderThemePicture("assets/contact-location-icon.svg", "Location", 92)}</a></p>`;
+  `<p align="center"><a href="mailto:kevinhartmann23@gmail.com">${renderThemePicture("assets/contact-email-icon.svg", "Email", 92)}</a> <a href="https://linkedin.com/in/kevin-hartmann">${renderThemePicture("assets/contact-linkedin-icon.svg", "LinkedIn", 92)}</a> <a href="https://www.visitlongmont.org/">${renderThemePicture("assets/contact-location-icon.svg", "Location", 92)}</a></p>`;
 
 export function renderReadme(content: ProfileContent): string {
   const lines = [

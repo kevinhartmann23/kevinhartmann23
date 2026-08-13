@@ -34,7 +34,7 @@
   <source media="(prefers-color-scheme: dark)" srcset="assets/contact-linkedin-icon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contact-linkedin-icon-light.svg">
   <img src="assets/contact-linkedin-icon-light.svg" alt="LinkedIn" width="92" />
-</picture></a> <a href="https://maps.google.com/?q=Longmont,+CO"><picture>
+</picture></a> <a href="https://www.visitlongmont.org/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/contact-location-icon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/contact-location-icon-light.svg">
   <img src="assets/contact-location-icon-light.svg" alt="Location" width="92" />
