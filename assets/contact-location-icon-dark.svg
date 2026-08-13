@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">location</title>
+  <circle cx="46" cy="46" r="41" stroke="#334155" stroke-width="2"/>
+  <path d="M46 66C46 66 66 47.2 66 37.7C66 27.8 57.6 21 46 21C34.4 21 26 27.8 26 37.7C26 47.2 46 66 46 66Z" fill="#ECFDF5" stroke="#059669" stroke-width="2.8"/><circle cx="46" cy="38" r="7.2" fill="#10B981" stroke="#047857" stroke-width="2.4"/>
+</svg>

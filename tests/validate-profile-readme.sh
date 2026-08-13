@@ -3,12 +3,110 @@ set -euo pipefail
 
 README_FILE="README.md"
 SVG_FILE="assets/profile-terminal-hero.svg"
+TITLE_CARD_LIGHT_FILE="assets/profile-title-card-light.svg"
+TITLE_CARD_DARK_FILE="assets/profile-title-card-dark.svg"
+SUMMARY_PANEL_LIGHT_FILE="assets/profile-summary-panel-light.svg"
+SUMMARY_PANEL_DARK_FILE="assets/profile-summary-panel-dark.svg"
+CAPABILITIES_PANEL_LIGHT_FILE="assets/profile-capabilities-panel-light.svg"
+CAPABILITIES_PANEL_DARK_FILE="assets/profile-capabilities-panel-dark.svg"
+STORY_PANEL_LIGHT_FILE="assets/profile-story-panel-light.svg"
+STORY_PANEL_DARK_FILE="assets/profile-story-panel-dark.svg"
+EMAIL_ICON_LIGHT_FILE="assets/contact-email-icon-light.svg"
+EMAIL_ICON_DARK_FILE="assets/contact-email-icon-dark.svg"
+LINKEDIN_ICON_LIGHT_FILE="assets/contact-linkedin-icon-light.svg"
+LINKEDIN_ICON_DARK_FILE="assets/contact-linkedin-icon-dark.svg"
+LOCATION_ICON_LIGHT_FILE="assets/contact-location-icon-light.svg"
+LOCATION_ICON_DARK_FILE="assets/contact-location-icon-dark.svg"
 
 test -f "$README_FILE" || { echo "Missing README.md"; exit 1; }
 test -f "$SVG_FILE" || { echo "Missing generated hero asset: $SVG_FILE"; exit 1; }
+test -f "$TITLE_CARD_LIGHT_FILE" || { echo "Missing light title card asset: $TITLE_CARD_LIGHT_FILE"; exit 1; }
+test -f "$TITLE_CARD_DARK_FILE" || { echo "Missing dark title card asset: $TITLE_CARD_DARK_FILE"; exit 1; }
+test -f "$SUMMARY_PANEL_LIGHT_FILE" || { echo "Missing light summary panel asset: $SUMMARY_PANEL_LIGHT_FILE"; exit 1; }
+test -f "$SUMMARY_PANEL_DARK_FILE" || { echo "Missing dark summary panel asset: $SUMMARY_PANEL_DARK_FILE"; exit 1; }
+test -f "$CAPABILITIES_PANEL_LIGHT_FILE" || { echo "Missing light capabilities panel asset: $CAPABILITIES_PANEL_LIGHT_FILE"; exit 1; }
+test -f "$CAPABILITIES_PANEL_DARK_FILE" || { echo "Missing dark capabilities panel asset: $CAPABILITIES_PANEL_DARK_FILE"; exit 1; }
+test -f "$STORY_PANEL_LIGHT_FILE" || { echo "Missing light story panel asset: $STORY_PANEL_LIGHT_FILE"; exit 1; }
+test -f "$STORY_PANEL_DARK_FILE" || { echo "Missing dark story panel asset: $STORY_PANEL_DARK_FILE"; exit 1; }
+test -f "$EMAIL_ICON_LIGHT_FILE" || { echo "Missing light email contact icon asset: $EMAIL_ICON_LIGHT_FILE"; exit 1; }
+test -f "$EMAIL_ICON_DARK_FILE" || { echo "Missing dark email contact icon asset: $EMAIL_ICON_DARK_FILE"; exit 1; }
+test -f "$LINKEDIN_ICON_LIGHT_FILE" || { echo "Missing light LinkedIn contact icon asset: $LINKEDIN_ICON_LIGHT_FILE"; exit 1; }
+test -f "$LINKEDIN_ICON_DARK_FILE" || { echo "Missing dark LinkedIn contact icon asset: $LINKEDIN_ICON_DARK_FILE"; exit 1; }
+test -f "$LOCATION_ICON_LIGHT_FILE" || { echo "Missing light location contact icon asset: $LOCATION_ICON_LIGHT_FILE"; exit 1; }
+test -f "$LOCATION_ICON_DARK_FILE" || { echo "Missing dark location contact icon asset: $LOCATION_ICON_DARK_FILE"; exit 1; }
 
 grep -q 'assets/profile-terminal-hero.svg' "$README_FILE" || {
   echo "README is missing hero asset reference"
+  exit 1
+}
+
+grep -q 'assets/profile-title-card-dark.svg' "$README_FILE" || {
+  echo "README is missing title card reference"
+  exit 1
+}
+
+grep -q 'assets/profile-summary-panel-dark.svg' "$README_FILE" || {
+  echo "README is missing summary panel reference"
+  exit 1
+}
+
+grep -q 'assets/profile-capabilities-panel-dark.svg' "$README_FILE" || {
+  echo "README is missing capabilities panel reference"
+  exit 1
+}
+
+grep -q 'assets/profile-story-panel-dark.svg' "$README_FILE" || {
+  echo "README is missing story panel reference"
+  exit 1
+}
+
+grep -q 'assets/contact-email-icon-dark.svg' "$README_FILE" || {
+  echo "README is missing email contact icon reference"
+  exit 1
+}
+
+grep -q 'assets/contact-linkedin-icon-dark.svg' "$README_FILE" || {
+  echo "README is missing LinkedIn contact icon reference"
+  exit 1
+}
+
+grep -q 'assets/contact-location-icon-dark.svg' "$README_FILE" || {
+  echo "README is missing location contact icon reference"
+  exit 1
+}
+
+grep -q 'Kevin Hartmann' "$TITLE_CARD_LIGHT_FILE" || {
+  echo "Title card is missing name content"
+  exit 1
+}
+
+grep -q 'Leadership Summary' "$SUMMARY_PANEL_LIGHT_FILE" || {
+  echo "Summary panel is missing title content"
+  exit 1
+}
+
+grep -q 'Selected Capabilities' "$CAPABILITIES_PANEL_LIGHT_FILE" || {
+  echo "Capabilities panel is missing title content"
+  exit 1
+}
+
+grep -q 'Career Story' "$STORY_PANEL_LIGHT_FILE" || {
+  echo "Story panel is missing title content"
+  exit 1
+}
+
+grep -q '<title id="title">email</title>' "$EMAIL_ICON_LIGHT_FILE" || {
+  echo "Email icon is missing title content"
+  exit 1
+}
+
+grep -q '<title id="title">linkedin</title>' "$LINKEDIN_ICON_LIGHT_FILE" || {
+  echo "LinkedIn icon is missing title content"
+  exit 1
+}
+
+grep -q '<title id="title">location</title>' "$LOCATION_ICON_LIGHT_FILE" || {
+  echo "Location icon is missing title content"
   exit 1
 }
 
@@ -82,18 +180,18 @@ if not last_output_y + 24 < svg_height - 24:
     raise SystemExit("Terminal height does not leave bottom space after final output")
 PY
 
-grep -q 'Senior Full-Stack Engineer' "$README_FILE" || {
-  echo "README is missing title copy"
+grep -q 'Senior Full-Stack Engineer' "$TITLE_CARD_LIGHT_FILE" || {
+  echo "Title card is missing title copy"
   exit 1
 }
 
-grep -q 'Leadership-minded builder of product software' "$README_FILE" || {
-  echo "README is missing positioning copy"
+grep -q 'Leadership-minded builder of product' "$TITLE_CARD_LIGHT_FILE" || {
+  echo "Title card is missing positioning copy"
   exit 1
 }
 
-grep -q 'Technical leadership with end-to-end ownership' "$README_FILE" || {
-  echo "README is missing strengths section"
+grep -q 'Technical leadership with' "$SUMMARY_PANEL_LIGHT_FILE" || {
+  echo "Summary panel is missing strengths content"
   exit 1
 }
 
@@ -103,8 +201,8 @@ if grep -q 'Open to .* roles in a .* setting' "$README_FILE"; then
     exit 1
   }
 else
-  grep -q '@ .* - ' "$README_FILE" || {
-    echo "README is missing current status copy"
+  grep -q '@ .* - ' "$TITLE_CARD_LIGHT_FILE" || {
+    echo "Title card is missing current status copy"
     exit 1
   }
 

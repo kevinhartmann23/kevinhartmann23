@@ -40,13 +40,13 @@ jobs:
       - run: bash tests/validate-profile-readme.sh
       - name: Commit generated profile artifacts
         run: |
-          if git diff --quiet -- README.md assets/profile-terminal-hero.svg; then
+          if git diff --quiet -- README.md assets/profile-terminal-hero.svg assets/profile-title-card-light.svg assets/profile-title-card-dark.svg assets/profile-summary-panel-light.svg assets/profile-summary-panel-dark.svg assets/profile-capabilities-panel-light.svg assets/profile-capabilities-panel-dark.svg assets/profile-story-panel-light.svg assets/profile-story-panel-dark.svg assets/contact-email-icon-light.svg assets/contact-email-icon-dark.svg assets/contact-linkedin-icon-light.svg assets/contact-linkedin-icon-dark.svg assets/contact-location-icon-light.svg assets/contact-location-icon-dark.svg; then
             echo "Profile artifacts are already up to date."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/profile-terminal-hero.svg
+          git add README.md assets/profile-terminal-hero.svg assets/profile-title-card-light.svg assets/profile-title-card-dark.svg assets/profile-summary-panel-light.svg assets/profile-summary-panel-dark.svg assets/profile-capabilities-panel-light.svg assets/profile-capabilities-panel-dark.svg assets/profile-story-panel-light.svg assets/profile-story-panel-dark.svg assets/contact-email-icon-light.svg assets/contact-email-icon-dark.svg assets/contact-linkedin-icon-light.svg assets/contact-linkedin-icon-dark.svg assets/contact-location-icon-light.svg assets/contact-location-icon-dark.svg
           git commit -m "chore: regenerate profile artifacts"
           git push

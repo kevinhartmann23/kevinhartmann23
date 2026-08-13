@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="960" height="284" viewBox="0 0 960 284" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">Career Story</title>
+  
+  <defs>
+    <linearGradient id="story-panel-line" x1="0" y1="0" x2="960" y2="0">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="0.5" stop-color="#FB923C"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+  </defs>
+  <rect x="8.5" y="8.5" width="943" height="267" rx="23.5" stroke="#334155"/>
+  <rect x="32" y="26" width="154" height="34" rx="17" fill="#3B0764"/>
+  <text x="50" y="49" fill="#E9D5FF" font-size="13.5" font-weight="800" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" letter-spacing="0.14em">STORY</text>
+  <rect x="32" y="72" width="896" height="3" rx="1.5" fill="url(#story-panel-line)"/>
+  <text x="32" y="122" fill="#CBD5E1" font-size="24" font-family="'Avenir Next', 'Segoe UI', Arial, sans-serif">Before software engineering, Kevin led high-pressure hospitality operations.</text><text x="32" y="154" fill="#CBD5E1" font-size="24" font-family="'Avenir Next', 'Segoe UI', Arial, sans-serif">That background still shows up in engineering leadership: clear</text><text x="32" y="186" fill="#CBD5E1" font-size="24" font-family="'Avenir Next', 'Segoe UI', Arial, sans-serif">communication, composure under load, and ownership through messy production</text><text x="32" y="218" fill="#CBD5E1" font-size="24" font-family="'Avenir Next', 'Segoe UI', Arial, sans-serif">realities.</text>
+</svg>
